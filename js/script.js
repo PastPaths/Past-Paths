@@ -53,3 +53,21 @@ if (menuToggle && siteNav && header) {
     }
   });
 }
+
+// Add the app account deletion link beside the existing footer legal links.
+(() => {
+  document.querySelectorAll('footer.site-footer').forEach((footer) => {
+    const termsLink = Array.from(footer.querySelectorAll('a[href]')).find((link) => {
+      const href = link.getAttribute('href');
+      return /(?:^|\/)terms(?:\.html)?(?:[?#].*)?$/i.test(href);
+    });
+    if (!termsLink || Array.from(footer.querySelectorAll('a[href]')).some((link) =>
+      /(?:^|\/)app-delete-account(?:\.html)?(?:[?#].*)?$/i.test(link.getAttribute('href'))
+    )) return;
+
+    const deletionLink = document.createElement('a');
+    deletionLink.href = 'https://pastpaths.net/app-delete-account.html';
+    deletionLink.textContent = 'Delete App Account';
+    termsLink.insertAdjacentElement('afterend', deletionLink);
+  });
+})();
